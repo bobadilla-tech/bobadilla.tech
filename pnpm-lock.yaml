@@ -15,8 +15,8 @@ importers:
         specifier: ^1.20.19
         version: 1.20.19(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(wrangler@4.162.0(@cloudflare/workers-types@5.20261129.1)(@types/node@26.6.11))
       '@portabletext/react':
-        specifier: ^8.0.1
-        version: 8.0.1(react@19.3.1)
+        specifier: ^8.0.2
+        version: 8.0.2(react@19.3.1)
       '@portabletext/types':
         specifier: ^4.0.3
         version: 4.0.3
@@ -1626,14 +1626,14 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@portabletext/react@8.0.1':
-    resolution: {integrity: sha512-Fy9UxVhppgEckEvczZytg4bBxiPcZIM49NrJ3sizEoz19aNzJWEYoUj7f3TI94907psEk0yfR145eoOgkedM2A==}
+  '@portabletext/react@8.0.2':
+    resolution: {integrity: sha512-D825eu342QAQ379bzUXcSR1XGfwRtORsVZaAA86JCKLlShKjELUedzyd0r2B+FBsD4iJsJELKLwTQFglGdL+tw==}
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19
 
-  '@portabletext/toolkit@6.0.0':
-    resolution: {integrity: sha512-+qSqe0KnefuZfNLUhzQRTpbSKxslZof+3pNwxg0DC8dfZ1yLKyyBUw6iR7EpDL+SJlrnpiBfEcfmEuFitK1NSQ==}
+  '@portabletext/toolkit@6.1.1':
+    resolution: {integrity: sha512-W04MbBkgcbRVNW3/01rs6hKbpwiDgKw8w1AGouVwG/If4gW6yrPMeYVQ0K5UfOnZztMJ3DQJQZ5CUWZ+GsuOCQ==}
     engines: {node: '>=22.12'}
 
   '@portabletext/types@4.0.3':
@@ -6849,13 +6849,13 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@portabletext/react@8.0.1(react@19.3.1)':
+  '@portabletext/react@8.0.2(react@19.3.1)':
     dependencies:
-      '@portabletext/toolkit': 6.0.0
+      '@portabletext/toolkit': 6.1.1
       '@portabletext/types': 4.0.3
       react: 19.3.1
 
-  '@portabletext/toolkit@6.0.0':
+  '@portabletext/toolkit@6.1.1':
     dependencies:
       '@portabletext/types': 4.0.3
 
