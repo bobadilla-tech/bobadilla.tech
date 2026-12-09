@@ -63,7 +63,7 @@
 		"@cloudflare/workers-types": "^5.20261129.1",
 		"@eslint/eslintrc": "^3.3.6",
 		"@eslint/js": "^10.0.1",
-		"@fontsource/sora": "^5.3.0",
+		"@fontsource/sora": "^5.3.1",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@types/node": "^26.6.11",
 		"@types/react": "19.3.3",
