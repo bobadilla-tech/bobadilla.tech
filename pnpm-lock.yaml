@@ -12,8 +12,8 @@ importers:
         specifier: ^16.5.0
         version: 16.5.0(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@opennextjs/cloudflare':
-        specifier: ^1.20.19
-        version: 1.20.19(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(wrangler@4.169.1(@cloudflare/workers-types@5.20261203.1)(@types/node@26.6.11)(vitest@4.1.12))
+        specifier: ^1.20.20
+        version: 1.20.20(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(wrangler@4.169.1(@cloudflare/workers-types@5.20261203.1)(@types/node@26.6.11)(vitest@4.1.12))
       '@portabletext/react':
         specifier: ^8.0.2
         version: 8.0.2(react@19.3.1)
@@ -1676,8 +1676,8 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@opennextjs/aws@4.2.1':
-    resolution: {integrity: sha512-LQAwFWN4/tCxqnosOSIGHQ3SKh43d+sIBy5rwWEw0m6I+Qku7P4FDmfupfZ+MTcdZcs7nG8Rbu0+U6Z6S6ts8g==}
+  '@opennextjs/aws@4.2.2':
+    resolution: {integrity: sha512-Q2zVGGctmye30Jf5LLj26e2oTDVQIx9++3+Ftyp1rvOc6H7FspHoxYamhO8CPvKI5iSZaDXC+HmSPleg18Mmxw==}
     hasBin: true
     peerDependencies:
       diff: ^9.0.0
@@ -1686,8 +1686,8 @@ packages:
       diff:
         optional: true
 
-  '@opennextjs/cloudflare@1.20.19':
-    resolution: {integrity: sha512-OnKUZ+Ljaj9E9L/pk5Ove2kCmIUEk4hPmgc+YLE1gIZyg/isir+PKUlRIviV88N550/GA4yugcPN7KEv0es72A==}
+  '@opennextjs/cloudflare@1.20.20':
+    resolution: {integrity: sha512-qVATnpmNR7IjSB9xX5iUPKlqDJ0083lC20WkgI2Nxc1aKuLABuu2OoEJ701xdsFdCdArA6WJc9e5jd52jjNSUQ==}
     hasBin: true
     peerDependencies:
       next: '>=15.5.29 <16 || >=16.4.5'
@@ -7038,7 +7038,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@opennextjs/aws@4.2.1(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)':
+  '@opennextjs/aws@4.2.2(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)':
     dependencies:
       '@ast-grep/napi': 0.45.3
       '@aws-sdk/client-cloudfront': 3.984.0
@@ -7061,11 +7061,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@opennextjs/cloudflare@1.20.19(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(wrangler@4.169.1(@cloudflare/workers-types@5.20261203.1)(@types/node@26.6.11)(vitest@4.1.12))':
+  '@opennextjs/cloudflare@1.20.20(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(wrangler@4.169.1(@cloudflare/workers-types@5.20261203.1)(@types/node@26.6.11)(vitest@4.1.12))':
     dependencies:
       '@ast-grep/napi': 0.45.3
       '@dotenvx/dotenvx': 2.38.2
-      '@opennextjs/aws': 4.2.1(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)
+      '@opennextjs/aws': 4.2.2(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)
       ci-info: 4.4.0
       cloudflare: 4.5.0
       comment-json: 4.6.2
