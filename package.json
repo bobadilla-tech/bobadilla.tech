@@ -47,7 +47,7 @@
 		"drizzle-orm": "^0.45.4",
 		"embla-carousel-react": "^8.6.0",
 		"framer-motion": "^15.0.1",
-		"lucide-react": "^1.88.0",
+		"lucide-react": "^1.91.0",
 		"next": "16.5.0",
 		"next-intl": "^4.17.2",
 		"react": "19.3.1",
