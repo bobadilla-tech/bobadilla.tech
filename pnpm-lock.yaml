@@ -78,8 +78,8 @@ importers:
         specifier: ^16.1.1
         version: 16.1.2(react@19.3.1)
       resend:
-        specifier: ^6.44.0
-        version: 6.44.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        specifier: ^6.50.0
+        version: 6.50.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       simple-icons:
         specifier: ^16.41.0
         version: 16.41.0
@@ -4905,8 +4905,8 @@ packages:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
 
-  resend@6.44.0:
-    resolution: {integrity: sha512-BktG4tggvUf2EL+A2xGJNOsuKz2+Y/NRV1ZlRGnAnK8Wjtdw9A9+pQVcEUWjWIiMhy1pu402fgC4PIO1VkfwLQ==}
+  resend@6.50.0:
+    resolution: {integrity: sha512-OU2ya9CVdbvWgZ4LkdI7B+joIsRp1CtS/auMSPxiDp05yQJrHH+f3IjkFIILc4DKaztrA/XMbS9dKYbC2kc1iw==}
     engines: {node: '>=20'}
     peerDependencies:
       '@react-email/render': '*'
@@ -10296,7 +10296,7 @@ snapshots:
 
   require-from-string@2.0.2: {}
 
-  resend@6.44.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
+  resend@6.50.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
     dependencies:
       postal-mime: 2.7.6
       standardwebhooks: 1.1.1
