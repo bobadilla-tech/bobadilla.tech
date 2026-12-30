@@ -1,18 +1,20 @@
 "use client";
 
 import {
+	columnFilteringFeature,
 	createColumnHelper,
-	type ColumnDef,
-	flexRender,
-	getCoreRowModel,
-	getFilteredRowModel,
-	getPaginationRowModel,
-	getSortedRowModel,
-	type SortingState,
-	useReactTable,
+	createFilteredRowModel,
+	createPaginatedRowModel,
+	createSortedRowModel,
+	type FilterFn,
+	globalFilteringFeature,
+	rowPaginationFeature,
+	rowSortingFeature,
+	sortFns,
+	tableFeatures,
+	useTable,
 } from "@tanstack/react-table";
 import { ArrowUpDown, ChevronLeft, ChevronRight, Mail, Search } from "lucide-react";
-import { useState } from "react";
 
 export interface LeadRow {
 	id: string;
@@ -37,9 +39,33 @@ interface LeadsTableProps {
 	summary: LeadSummary;
 }
 
-const columnHelper = createColumnHelper<LeadRow>();
+const features = tableFeatures({
+	columnFilteringFeature,
+	globalFilteringFeature,
+	rowSortingFeature,
+	rowPaginationFeature,
+	filteredRowModel: createFilteredRowModel(),
+	sortedRowModel: createSortedRowModel(),
+	paginatedRowModel: createPaginatedRowModel(),
+	sortFns,
+});
 
-const columns: ColumnDef<LeadRow>[] = [
+const columnHelper = createColumnHelper<typeof features, LeadRow>();
+
+const leadFilter: FilterFn<typeof features, LeadRow> = (row, _columnId, filterValue) => {
+	const query = String(filterValue).trim().toLowerCase();
+
+	if (!query) {
+		return true;
+	}
+
+	return [row.original.name, row.original.email, row.original.company, row.original.summary, row.original.source]
+		.join(" ")
+		.toLowerCase()
+		.includes(query);
+};
+
+const columns = columnHelper.columns([
 	columnHelper.accessor("source", {
 		header: ({ column }) => (
 			<button
@@ -125,7 +151,7 @@ const columns: ColumnDef<LeadRow>[] = [
 		),
 		cell: ({ getValue }) => <time className="whitespace-nowrap text-sm text-brand-primary/60">{formatDate(getValue())}</time>,
 	}),
-] as ColumnDef<LeadRow>[];
+]);
 
 function formatDate(value: string): string {
 	return new Intl.DateTimeFormat("en-US", {
@@ -142,36 +168,22 @@ function formatLeadCount(count: number): string {
 }
 
 export default function LeadsTable({ leads, summary }: LeadsTableProps) {
-	const [globalFilter, setGlobalFilter] = useState("");
-	const [sorting, setSorting] = useState<SortingState>([]);
-	const table = useReactTable({
-		data: leads,
-		columns,
-		state: { globalFilter, sorting },
-		onGlobalFilterChange: setGlobalFilter,
-		onSortingChange: setSorting,
-		getCoreRowModel: getCoreRowModel(),
-		getFilteredRowModel: getFilteredRowModel(),
-		getSortedRowModel: getSortedRowModel(),
-		getPaginationRowModel: getPaginationRowModel(),
-		globalFilterFn: (row, _columnId, filterValue) => {
-			const query = String(filterValue).trim().toLowerCase();
-
-			if (!query) {
-				return true;
-			}
-
-			return [row.original.name, row.original.email, row.original.company, row.original.summary, row.original.source]
-				.join(" ")
-				.toLowerCase()
-				.includes(query);
-		},
-		initialState: {
-			pagination: {
-				pageSize: 8,
+	const table = useTable(
+		{
+			features,
+			data: leads,
+			columns,
+			globalFilterFn: leadFilter,
+			initialState: {
+				pagination: {
+					pageIndex: 0,
+					pageSize: 8,
+				},
 			},
 		},
-	});
+		(state) => state,
+	);
+	const globalFilter = (table.state.globalFilter as string | undefined) ?? "";
 
 	const rowCount = table.getFilteredRowModel().rows.length;
 	const pageCount = Math.max(1, table.getPageCount());
@@ -210,7 +222,7 @@ export default function LeadsTable({ leads, summary }: LeadsTableProps) {
 						<input
 							type="search"
 							value={globalFilter}
-							onChange={(event) => setGlobalFilter(event.target.value)}
+							onChange={(event) => table.setGlobalFilter(event.target.value)}
 							placeholder="Search name, email, company, or message"
 							className="w-full rounded-2xl border border-border bg-brand-bg py-3 pl-10 pr-4 text-sm text-brand-primary placeholder:text-brand-primary/30 outline-none transition-colors focus:border-border-gold"
 						/>
@@ -226,7 +238,7 @@ export default function LeadsTable({ leads, summary }: LeadsTableProps) {
 										<th key={header.id} className="px-5 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-primary/40">
 											{header.isPlaceholder
 												? null
-												: flexRender(header.column.columnDef.header, header.getContext())}
+												: <table.FlexRender header={header} />}
 										</th>
 									))}
 								</tr>
@@ -244,9 +256,9 @@ export default function LeadsTable({ leads, summary }: LeadsTableProps) {
 							) : (
 								table.getRowModel().rows.map((row) => (
 									<tr key={row.id} className="group hover:bg-surface/70 transition-colors">
-										{row.getVisibleCells().map((cell) => (
+										{row.getAllCells().map((cell) => (
 											<td key={cell.id} className="px-5 py-4 align-top">
-												{flexRender(cell.column.columnDef.cell, cell.getContext())}
+												<table.FlexRender cell={cell} />
 											</td>
 										))}
 									</tr>
@@ -272,7 +284,7 @@ export default function LeadsTable({ leads, summary }: LeadsTableProps) {
 							Prev
 						</button>
 						<div className="rounded-xl border border-border bg-brand-bg px-3 py-2 text-sm text-brand-primary/60">
-							Page {table.getState().pagination.pageIndex + 1} of {pageCount}
+							Page {table.state.pagination.pageIndex + 1} of {pageCount}
 						</div>
 						<button
 							type="button"
