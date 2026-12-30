@@ -15,7 +15,7 @@ const leads: LeadRow[] = Array.from({ length: 10 }, (_, index) => ({
 	createdAt: "2026-12-01T00:00:00Z",
 }));
 
-const render = (rows: LeadRow[]) =>
+const toOutput = (rows: LeadRow[]) =>
 	renderToString(
 		createElement(LeadsTable, {
 			leads: rows,
@@ -25,13 +25,13 @@ const render = (rows: LeadRow[]) =>
 
 describe("LeadsTable", () => {
 	it("paginates the leads", () => {
-		const html = render(leads);
+		const output = toOutput(leads);
 
-		expect(html.match(/mailto:/g)).toHaveLength(8);
-		expect(html).toContain("Page 1 of 2");
+		expect(output.match(/mailto:/g)).toHaveLength(8);
+		expect(output).toContain("Page 1 of 2");
 	});
 
 	it("shows the empty state", () => {
-		expect(render([])).toContain("No leads matched your search.");
+		expect(toOutput([])).toContain("No leads matched your search.");
 	});
 });
