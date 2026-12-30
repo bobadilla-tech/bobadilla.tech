@@ -9,6 +9,7 @@ allowBuilds:
   unrs-resolver: false
   workerd: false
 overrides:
+  "minimatch@>=11.0.0 <11.0.25": "^11.0.25"
   "domutils@>=1.0.0 <4.1.0": "^4.1.0"
   "esbuild@>=0.0.0 <0.25.0": "^0.25.0"
   "terser@>=5.0.0 <5.51.3": "^5.51.3"
