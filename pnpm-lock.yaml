@@ -88,8 +88,8 @@ importers:
         specifier: ^6.50.0
         version: 6.50.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       simple-icons:
-        specifier: ^16.41.0
-        version: 16.41.0
+        specifier: ^16.42.0
+        version: 16.42.0
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
@@ -4958,8 +4958,8 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  simple-icons@16.41.0:
-    resolution: {integrity: sha512-29nOUWjDlGmcPn2IOPbYRsvDDPnQgtI3WHv2Fm/BD4eVe8rtdf+h07v4rAEco0B/jx9H3vsFjPbKZzrbzs/xbQ==}
+  simple-icons@16.42.0:
+    resolution: {integrity: sha512-GhPr3w9sJV0Wi8zf/AKqy3or4MD1JB5V1q3EppENndNs642JYj04eqGXTFDziFTGmcJUVNQ/ylszEjbjceFn5w==}
     engines: {node: '>=0.12.18'}
 
   sisteransi@1.0.5:
@@ -8021,8 +8021,8 @@ snapshots:
     dependencies:
       humanize-ms: 1.2.1
 
-  ajv-formats@3.0.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@3.0.1:
+    dependencies:
       ajv: 8.20.0
 
   ajv@6.15.0:
@@ -8331,7 +8331,7 @@ snapshots:
   conf@15.1.0:
     dependencies:
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       atomically: 2.1.1
       debounce-fn: 6.0.0
       dot-prop: 10.2.0
@@ -10390,7 +10390,7 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  simple-icons@16.41.0: {}
+  simple-icons@16.42.0: {}
 
   sisteransi@1.0.5: {}
 
