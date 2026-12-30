@@ -55,7 +55,7 @@
 		"react-email": "^6.11.23",
 		"react-syntax-highlighter": "^16.1.1",
 		"resend": "^6.50.0",
-		"simple-icons": "^16.41.0",
+		"simple-icons": "^16.42.0",
 		"tailwind-merge": "^3.7.3",
 		"zod": "^4.4.3"
 	},
