@@ -26,6 +26,9 @@ jobs:
       - name: Run tests with coverage
         run: pnpm test:coverage
 
+      - name: Lint
+        run: pnpm lint
+
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v7
         with:
